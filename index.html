@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天算 Tiansuan | 文化生产超级智能体 (Pro)</title>
+    <!-- 样式与图标库 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Markdown 渲染引擎 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon': '#00ff41',
+                        'dark': '#0a0a0a',
+                        'surface': '#111',
+                        'border': '#333'
+                    },
+                    fontFamily: {
+                        'mono': ['SFMono-Regular', 'Consolas', 'Liberation Mono', 'Menlo', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #e5e5e5; font-family: 'Segoe UI', sans-serif; }
+        .glass-panel { background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(12px); border: 1px solid #333; }
+        /* 滚动条美化 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        /* Markdown 样式 */
+        .prose h1, .prose h2, .prose h3 { color: #fff; margin-top: 1.5em; margin-bottom: 0.5em; font-weight: bold; }
+        .prose h3 { color: #00ff41; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        .prose ul { list-style-type: disc; padding-left: 20px; color: #aaa; margin-bottom: 1em; }
+        .prose p { margin-bottom: 1em; line-height: 1.7; color: #ccc; }
+        .prose strong { color: #fff; }
+        .prose code { background: #222; padding: 2px 5px; rounded: 4px; color: #ff7b72; font-family: monospace; }
+        .prose pre { background: #161b22; padding: 15px; border-radius: 6px; overflow-x: auto; margin-bottom: 1em; border: 1px solid #30363d; }
+        
+        /* 弹窗动画 */
+        .modal-enter { opacity: 0; transform: scale(0.95); }
+        .modal-enter-active { opacity: 1; transform: scale(1); transition: all 0.3s ease-out; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- 1. 强制登录/激活弹窗 -->
+    <div id="login-modal" class="fixed inset-0 z-50 bg-black flex items-center justify-center p-4">
+        <div class="bg-surface border border-neon w-full max-w-md p-8 rounded-lg shadow-[0_0_50px_rgba(0,255,65,0.1)]">
+            <div class="text-center mb-6">
+                <i class="fas fa-brain text-5xl text-neon mb-4"></i>
+                <h2 class="text-2xl font-bold text-white tracking-widest">TIANSUAN <span class="text-neon">AGENT</span></h2>
+                <p class="text-gray-500 text-sm mt-2">文化与艺术的超级生产引擎</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1 uppercase">请输入 DeepSeek API Key 激活系统</label>
+                    <input type="password" id="key-input" class="w-full bg-black border border-border p-3 rounded text-white focus:border-neon outline-none transition font-mono" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx">
+                </div>
+                <button onclick="activateSystem()" class="w-full bg-neon text-black font-bold py-3 rounded hover:bg-white transition uppercase tracking-wider">
+                    <i class="fas fa-power-off mr-2"></i> 启动智能体
+                </button>
+            </div>
+            
+            <div class="mt-6 flex justify-between items-center text-[10px] text-gray-600">
+                <p>密钥仅存储在本地浏览器缓存中</p>
+                <button onclick="openManual()" class="text-neon hover:underline"><i class="fas fa-book-reader mr-1"></i>如何使用？</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 使用说明书弹窗 (嵌入版) -->
+    <div id="manual-modal" class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-surface border border-gray-700 w-full max-w-2xl h-[80vh] rounded-xl shadow-2xl flex flex-col relative overflow-hidden modal-enter-active">
+            <!-- 弹窗头部 -->
+            <div class="h-14 border-b border-gray-700 flex items-center justify-between px-6 bg-dark">
+                <h3 class="text-white font-bold"><i class="fas fa-book text-neon mr-2"></i>天算系统使用指南</h3>
+                <button onclick="closeManual()" class="text-gray-400 hover:text-white transition"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <!-- 弹窗内容 -->
+            <div class="flex-1 overflow-y-auto p-8 prose prose-invert max-w-none">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl text-white font-bold mb-2">告别团队，成为“一人超级个体”</h2>
+                    <p class="text-sm text-gray-400">集成交响乐理、蒙太奇、文学格律与文旅体验设计的计算引擎</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-black/50 p-4 rounded border border-gray-800">
+                        <div class="text-neon font-bold mb-2">01 激活</div>
+                        <p class="text-xs text-gray-400">获取 DeepSeek API Key 并输入。系统直连官方接口，零中间商，保护隐私。</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded border border-gray-800">
+                        <div class="text-blue-400 font-bold mb-2">02 设定</div>
+                        <p class="text-xs text-gray-400">选择您的主导领域（如音乐或影视）。AI 将以此为基点，自动补全其他领域。</p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded border border-gray-800">
+                        <div class="text-yellow-400 font-bold mb-2">03 生成</div>
+                        <p class="text-xs text-gray-400">输入模糊创意（如“赛博朋克兰亭序”），一键生成包含乐谱逻辑、分镜表的全案。</p>
+                    </div>
+                </div>
+
+                <h4 class="text-white font-bold border-b border-gray-800 pb-2 mb-4">核心能力矩阵</h4>
+                <ul class="text-sm text-gray-300 space-y-2">
+                    <li><i class="fas fa-music text-purple-500 w-6"></i> <strong>音乐层：</strong> 和声对位计算、配器法逻辑校验。</li>
+                    <li><i class="fas fa-video text-blue-500 w-6"></i> <strong>影视层：</strong> 镜头语言推演、蒙太奇节奏匹配。</li>
+                    <li><i class="fas fa-book text-yellow-500 w-6"></i> <strong>文学层：</strong> 叙事结构生成、格律合规性检查。</li>
+                    <li><i class="fas fa-map-marked-alt text-red-500 w-6"></i> <strong>文旅层：</strong> 沉浸式动线规划、五感体验设计。</li>
+                </ul>
+
+                <div class="mt-8 p-4 bg-gray-900 rounded text-xs text-gray-500 text-center">
+                    &copy; 2026 Tiansuan Agent. Powered by DeepSeek V3.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 主应用程序 -->
+    <div id="app-container" class="flex-1 flex flex-col hidden blur-sm transition-all duration-500">
+        
+        <!-- 顶部导航 -->
+        <header class="h-14 border-b border-border bg-surface flex items-center justify-between px-6">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-neon shadow-[0_0_10px_#00ff41]"></div>
+                <h1 class="font-bold text-white tracking-widest">TIANSUAN <span class="text-xs text-gray-500 font-normal">| DEEPSEEK CONNECTED</span></h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <!-- 新增：使用指南按钮 -->
+                <button onclick="openManual()" class="text-xs text-gray-300 hover:text-white flex items-center gap-1 px-3 py-1 rounded hover:bg-white/10 transition">
+                    <i class="fas fa-book-open text-neon"></i> 使用指南
+                </button>
+                <div class="h-4 w-px bg-gray-700 mx-1"></div>
+                <span class="text-xs text-gray-500" id="model-status"><i class="fas fa-circle-notch fa-spin mr-1"></i> 待机中</span>
+                <button onclick="logout()" class="text-xs text-red-500 hover:text-red-400 border border-border px-3 py-1 rounded hover:bg-white/5 transition">
+                    <i class="fas fa-sign-out-alt mr-1"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 核心工作区 -->
+        <div class="flex-1 flex overflow-hidden">
+            
+            <!-- 左侧：指令控制台 -->
+            <aside class="w-96 border-r border-border bg-dark flex flex-col">
+                <div class="p-6 border-b border-border">
+                    <h3 class="text-xs font-bold text-gray-500 uppercase mb-4">选择主导领域 (Lead Domain)</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="setDomain('music')" id="btn-music" class="domain-btn p-3 rounded border border-border bg-surface hover:border-neon text-left transition group active-domain">
+                            <i class="fas fa-music text-purple-500 mb-2 group-hover:text-neon"></i>
+                            <div class="text-xs font-bold text-gray-300">音乐主导</div>
+                        </button>
+                        <button onclick="setDomain('film')" id="btn-film" class="domain-btn p-3 rounded border border-border bg-surface hover:border-neon text-left transition group">
+                            <i class="fas fa-video text-blue-500 mb-2 group-hover:text-neon"></i>
+                            <div class="text-xs font-bold text-gray-300">影视主导</div>
+                        </button>
+                        <button onclick="setDomain('lit')" id="btn-lit" class="domain-btn p-3 rounded border border-border bg-surface hover:border-neon text-left transition group">
+                            <i class="fas fa-book-open text-yellow-500 mb-2 group-hover:text-neon"></i>
+                            <div class="text-xs font-bold text-gray-300">文学主导</div>
+                        </button>
+                        <button onclick="setDomain('tour')" id="btn-tour" class="domain-btn p-3 rounded border border-border bg-surface hover:border-neon text-left transition group">
+                            <i class="fas fa-map-marked-alt text-red-500 mb-2 group-hover:text-neon"></i>
+                            <div class="text-xs font-bold text-gray-300">文旅主导</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex-1 p-6 flex flex-col">
+                    <h3 class="text-xs font-bold text-gray-500 uppercase mb-2">输入创意元数据 (Prompt)</h3>
+                    <textarea id="user-prompt" class="flex-1 bg-surface border border-border rounded-lg p-4 text-sm text-gray-300 focus:border-neon outline-none resize-none font-mono" placeholder="请描述您的核心创意...&#10;&#10;例：我想表现‘楚霸王乌江自刎’的悲剧感。音乐要用汉代乐器，画面要像张艺谋的风格，最后生成一个实景演出的光影方案。"></textarea>
+                    
+                    <button onclick="runAgent()" id="run-btn" class="mt-4 bg-neon text-black font-bold py-3 rounded hover:bg-white transition flex items-center justify-center gap-2 group">
+                        <span id="btn-text">开始融合推理</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- 右侧：智能体输出终端 -->
+            <main class="flex-1 bg-[#050505] relative flex flex-col">
+                <!-- 顶部标签 -->
+                <div class="h-10 bg-surface border-b border-border flex items-center px-4 gap-2">
+                    <div class="text-[10px] text-neon bg-neon/10 px-2 py-0.5 rounded border border-neon/20">OUTPUT.md</div>
+                    <div class="text-[10px] text-gray-500" id="token-cost">预计消耗: ~0.02元</div>
+                </div>
+
+                <!-- 内容显示区 -->
+                <div id="output-display" class="flex-1 p-8 overflow-y-auto prose max-w-none">
+                    <div class="flex flex-col items-center justify-center h-full text-gray-600 opacity-50">
+                        <i class="fas fa-cube text-6xl mb-4"></i>
+                        <p>等待指令输入...</p>
+                        <p class="text-xs mt-2">Tiansuan Agent V2.0 Ready</p>
+                    </div>
+                </div>
+
+                <!-- 底部操作栏 -->
+                <div class="p-4 border-t border-border bg-surface flex justify-end gap-3 z-10">
+                    <button onclick="copyResult()" class="text-xs bg-dark border border-border text-white px-4 py-2 rounded hover:border-white transition">
+                        <i class="fas fa-copy mr-2"></i>复制内容
+                    </button>
+                    <button onclick="downloadResult()" class="text-xs bg-white text-black font-bold px-4 py-2 rounded hover:bg-gray-200 transition">
+                        <i class="fas fa-download mr-2"></i>下载工程方案 (.md)
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 逻辑脚本 -->
+    <script>
+        // --- 1. 身份验证与存储 ---
+        const API_ENDPOINT = 'https://api.deepseek.com/chat/completions';
+        let apiKey = localStorage.getItem('ts_deepseek_key');
+        let currentDomain = 'music';
+        let generatedContent = '';
+
+        // 初始化检查
+        window.onload = () => {
+            if (apiKey) {
+                unlockInterface();
+            }
+        };
+
+        function activateSystem() {
+            const input = document.getElementById('key-input').value.trim();
+            if (!input.startsWith('sk-')) {
+                alert('API Key 格式错误！必须以 sk- 开头');
+                return;
+            }
+            // 保存 Key 到客户本地浏览器
+            localStorage.setItem('ts_deepseek_key', input);
+            apiKey = input;
+            unlockInterface();
+        }
+
+        function unlockInterface() {
+            document.getElementById('login-modal').style.display = 'none';
+            const app = document.getElementById('app-container');
+            app.classList.remove('hidden', 'blur-sm');
+            document.getElementById('model-status').innerHTML = '<i class="fas fa-link text-neon"></i> 系统就绪';
+        }
+
+        function logout() {
+            if(confirm('确定要清除本地保存的 API Key 吗？')) {
+                localStorage.removeItem('ts_deepseek_key');
+                location.reload();
+            }
+        }
+
+        // --- 新增：弹窗控制逻辑 ---
+        function openManual() {
+            const modal = document.getElementById('manual-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeManual() {
+            const modal = document.getElementById('manual-modal');
+            modal.classList.add('hidden');
+        }
+
+        // --- 2. 交互逻辑 ---
+        function setDomain(domain) {
+            currentDomain = domain;
+            document.querySelectorAll('.domain-btn').forEach(btn => {
+                btn.classList.remove('border-neon', 'active-domain');
+                btn.classList.add('border-border');
+            });
+            document.getElementById(`btn-${domain}`).classList.add('border-neon', 'active-domain');
+        }
+
+        // --- 3. 核心：调用 DeepSeek API ---
+        async function runAgent() {
+            const prompt = document.getElementById('user-prompt').value.trim();
+            if (!prompt) { alert('请输入内容！'); return; }
+
+            // UI 状态更新
+            const btn = document.getElementById('run-btn');
+            const display = document.getElementById('output-display');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> 正在拆解任务...';
+            display.innerHTML = '<div class="text-neon font-mono animate-pulse">>>> 正在接入 DeepSeek V3 推理集群...<br>>>> 正在加载四大领域知识库...<br>>>> 正在构建跨模态推理链...</div>';
+
+            // 构建超级 Prompt
+            const systemPrompt = `你是一个名为“天算(Tiansuan)”的文化生产超级智能体。
+你的核心能力是将用户的一个模糊指令，基于四大专业理论（音乐/影视/文学/文旅），拆解为可执行的工业级方案。
+
+当前主导领域：${currentDomain} (请以此领域为核心，驱动其他三个领域)
+
+【你的任务】
+1. 分析用户的深层文化意图（历史背景、情感基调）。
+2. 调用专业理论进行推理（例如：音乐必须符合调式和声学，影视必须符合蒙太奇和越轴规则）。
+3. 检查各领域之间的配合（例如：音乐的高潮点是否对应了画面的剪辑点）。
+
+【输出格式】
+请严格使用 Markdown 格式，包含以下板块：
+# 1. 核心意图解析 (Deconstruction)
+# 2. ${currentDomain} 核心制作方案 (详细参数/乐谱逻辑/分镜表)
+# 3. 跨域配合方案 (Cross-Domain Fusion)
+   - [影视] ...
+   - [文学] ...
+   - [文旅] ...
+# 4. 智能体自检 (Validation)
+   - 检查出的潜在问题及修正方案...
+# 5. 交付文件列表 (Deliverables)
+
+用户指令：${prompt}`;
+
+            try {
+                // 发起请求
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: "deepseek-chat", 
+                        messages: [
+                            {"role": "system", "content": systemPrompt},
+                            {"role": "user", "content": prompt}
+                        ],
+                        temperature: 1.2, 
+                        max_tokens: 4000,
+                        stream: false
+                    })
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.error?.message || '请求失败');
+                }
+
+                const data = await response.json();
+                generatedContent = data.choices[0].message.content;
+
+                // 渲染 Markdown
+                display.innerHTML = marked.parse(generatedContent);
+                document.getElementById('token-cost').innerHTML = `本次消耗: ${data.usage.total_tokens} tokens`;
+
+            } catch (error) {
+                console.error(error);
+                display.innerHTML = `<div class="p-4 border border-red-500 bg-red-900/20 text-red-400 rounded">
+                    <h3 class="font-bold"><i class="fas fa-exclamation-triangle"></i> 推理中断</h3>
+                    <p>错误信息：${error.message}</p>
+                    <p class="text-sm mt-2">请检查：<br>1. API Key 是否正确？(DeepSeek)<br>2. 账户余额是否充足？<br>3. 网络连接。</p>
+                </div>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '开始融合推理 <i class="fas fa-arrow-right ml-2"></i>';
+            }
+        }
+
+        // --- 4. 导出功能 ---
+        function downloadResult() {
+            if (!generatedContent) return;
+            const blob = new Blob([generatedContent], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `TIANSUAN_${currentDomain}_${new Date().toISOString().slice(0,10)}.md`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function copyResult() {
+            if (!generatedContent) return;
+            navigator.clipboard.writeText(generatedContent).then(() => {
+                alert('内容已复制到剪贴板');
+            });
+        }
+    </script>
+</body>

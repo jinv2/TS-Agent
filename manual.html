@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天算 TIANSUAN | 使用指南 - 开启一人超级个体时代</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon': '#00ff41',
+                        'dark': '#050505',
+                        'card': '#111',
+                        'text-gray': '#aaa'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #eee; font-family: 'Segoe UI', sans-serif; }
+        .glow-text { text-shadow: 0 0 10px rgba(0, 255, 65, 0.3); }
+        .step-card { transition: all 0.3s ease; }
+        .step-card:hover { transform: translateY(-5px); border-color: #00ff41; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 顶部 Banner -->
+    <header class="bg-card border-b border-gray-800 py-6 px-4">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-brain text-neon text-2xl"></i>
+                <h1 class="text-2xl font-bold tracking-widest text-white">TIANSUAN <span class="text-sm font-normal text-gray-500">USER GUIDE</span></h1>
+            </div>
+            <a href="/" class="bg-neon text-black font-bold px-6 py-2 rounded hover:bg-white transition text-sm">
+                立即启动系统
+            </a>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-1 max-w-4xl mx-auto px-4 py-12">
+        
+        <!-- 核心理念 -->
+        <section class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 text-white glow-text">告别团队，成为“一人超级个体”</h2>
+            <p class="text-xl text-text-gray max-w-2xl mx-auto">
+                天算 (Tiansuan) 不是一个简单的聊天机器人，它是首个集成了<span class="text-white font-bold">交响乐理、电影蒙太奇、文学格律与文旅体验设计</span>的计算引擎。
+            </p>
+            <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div class="p-3 bg-card rounded border border-gray-800"><i class="fas fa-music text-purple-500 mr-2"></i>和声对位计算</div>
+                <div class="p-3 bg-card rounded border border-gray-800"><i class="fas fa-video text-blue-500 mr-2"></i>镜头语言推演</div>
+                <div class="p-3 bg-card rounded border border-gray-800"><i class="fas fa-book text-yellow-500 mr-2"></i>叙事结构生成</div>
+                <div class="p-3 bg-card rounded border border-gray-800"><i class="fas fa-map-marked-alt text-red-500 mr-2"></i>沉浸体验设计</div>
+            </div>
+        </section>
+
+        <!-- 使用流程 -->
+        <section class="mb-16">
+            <div class="flex items-center gap-2 mb-8">
+                <div class="w-1 h-8 bg-neon"></div>
+                <h3 class="text-2xl font-bold">三步启动指南</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- 步骤 1 -->
+                <div class="step-card bg-card p-6 rounded-lg border border-gray-800 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-6xl text-gray-800 font-bold opacity-20">01</div>
+                    <div class="text-neon text-xl mb-4"><i class="fas fa-key"></i> 激活引擎</div>
+                    <h4 class="font-bold text-white mb-2">连接算力大脑</h4>
+                    <p class="text-sm text-text-gray mb-4">
+                        天算采用“自带算力 (BYOK)”模式，直连 DeepSeek 国产顶尖大模型。
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-2">
+                        <li>1. 获取 DeepSeek API Key</li>
+                        <li>2. 打开天算网页，输入 Key 激活</li>
+                        <li>* 密钥仅保存在您的浏览器本地，绝对安全。</li>
+                    </ul>
+                </div>
+
+                <!-- 步骤 2 -->
+                <div class="step-card bg-card p-6 rounded-lg border border-gray-800 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-6xl text-gray-800 font-bold opacity-20">02</div>
+                    <div class="text-blue-400 text-xl mb-4"><i class="fas fa-sliders-h"></i> 设定领域</div>
+                    <h4 class="font-bold text-white mb-2">选择您的主战场</h4>
+                    <p class="text-sm text-text-gray mb-4">
+                        您是音乐人？还是导演？选择您的核心身份，AI 将以此为基点，自动补全其他领域的专业内容。
+                    </p>
+                    <div class="flex gap-2 text-xs">
+                        <span class="bg-gray-800 px-2 py-1 rounded">音乐主导</span>
+                        <span class="bg-gray-800 px-2 py-1 rounded">影视主导</span>
+                        <span class="bg-gray-800 px-2 py-1 rounded">...</span>
+                    </div>
+                </div>
+
+                <!-- 步骤 3 -->
+                <div class="step-card bg-card p-6 rounded-lg border border-gray-800 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-6xl text-gray-800 font-bold opacity-20">03</div>
+                    <div class="text-yellow-400 text-xl mb-4"><i class="fas fa-bolt"></i> 融合生成</div>
+                    <h4 class="font-bold text-white mb-2">一键生成全案</h4>
+                    <p class="text-sm text-text-gray mb-4">
+                        输入模糊的创意（如“赛博朋克风格的兰亭集序”），系统将进行跨模态推理。
+                    </p>
+                    <div class="text-xs text-neon border border-neon/30 p-2 rounded bg-neon/5">
+                        <i class="fas fa-download mr-1"></i> 支持导出 .md 工程文件
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 案例展示 -->
+        <section class="bg-card rounded-xl p-8 border border-gray-800 mb-16">
+            <h3 class="text-xl font-bold mb-6 text-white border-b border-gray-700 pb-2">实战案例：当用户输入...</h3>
+            
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="w-full md:w-1/3">
+                    <div class="text-xs text-gray-500 uppercase mb-2">用户指令 (Input)</div>
+                    <div class="bg-dark p-4 rounded border border-gray-700 text-sm text-gray-300 italic font-mono">
+                        "我想表现'楚霸王乌江自刎'的悲剧感。音乐要用汉代乐器，画面要像张艺谋的风格，最后生成一个实景演出的光影方案。"
+                    </div>
+                </div>
+                
+                <div class="hidden md:block w-px bg-gray-700"></div>
+
+                <div class="w-full md:w-2/3">
+                    <div class="text-xs text-neon uppercase mb-2">天算输出 (Deliverables)</div>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-purple-400 text-xs font-bold block mb-1">🎵 音乐层 (Music Logic)</span>
+                            <p class="text-xs text-gray-400">选用羽调式（悲凉），BPM 60。主奏乐器为<span class="text-white">筚篥</span>（模拟人声哭泣）与<span class="text-white">楚地编钟</span>。和声避免大三和弦，使用五声性复调堆叠...</p>
+                        </div>
+                        <div>
+                            <span class="text-blue-400 text-xs font-bold block mb-1">🎥 影视层 (Visual Logic)</span>
+                            <p class="text-xs text-gray-400">色调定义为“残阳红”(#8B0000)。运镜使用<span class="text-white">升格镜头（慢动作）</span>特写马蹄与剑锋。严格遵守轴线规则，营造压抑的空间封闭感...</p>
+                        </div>
+                        <div>
+                            <span class="text-red-400 text-xs font-bold block mb-1">🏯 体验层 (Spatial Logic)</span>
+                            <p class="text-xs text-gray-400">现场布置“雾幕投影”，观众经过时触发红光频闪与低频震动（模拟心跳）。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="max-w-2xl mx-auto">
+            <h3 class="text-xl font-bold mb-6 text-center">常见问题</h3>
+            <div class="space-y-4">
+                <div class="border-b border-gray-800 pb-4">
+                    <h4 class="text-white font-bold text-sm mb-2">Q: 为什么需要我自己提供 API Key？</h4>
+                    <p class="text-xs text-gray-400">A: 为了保护您的隐私并确保最快的访问速度。天算采用直连模式，不经过任何中间服务器，您的密钥完全掌握在自己手中。</p>
+                </div>
+                <div class="border-b border-gray-800 pb-4">
+                    <h4 class="text-white font-bold text-sm mb-2">Q: 生成的内容可以直接商用吗？</h4>
+                    <p class="text-xs text-gray-400">A: 是的。天算为您生成的方案、脚本、乐谱逻辑均属于您的创作资产。</p>
+                </div>
+                <div class="border-b border-gray-800 pb-4">
+                    <h4 class="text-white font-bold text-sm mb-2">Q: 它是如何做到跨领域融合的？</h4>
+                    <p class="text-xs text-gray-400">A: 天算内核植入了超过 5000 条专业创作规则（如《配器法》、《视听语言》等），在推理时会自动进行多维度的规则校验与逻辑对齐。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部 -->
+    <footer class="border-t border-gray-800 py-8 text-center text-xs text-gray-600">
+        <p>&copy; 2026 TIANSUAN AI. All Cultural Logic Reserved.</p>
+        <p class="mt-2">Powered by DeepSeek V3 Engine</p>
+    </footer>
+
+</body>
+
